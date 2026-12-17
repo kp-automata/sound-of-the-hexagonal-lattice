@@ -7,9 +7,6 @@ planar hexagonal lattice. Term *a(n)* is the number of lattice points at squared
 *n* from the center. The video moves outward with one shell per note and lights up the points
 on each shell as its corresponding note plays.
 
-[![The first shells lighting up in time with the notes](docs/preview.mp4)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
-
-*The first 25 seconds, with sound: [preview-shells-0-200.mp4](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)*
 
 ## Backstory
 This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM), regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence? In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.
@@ -37,6 +34,14 @@ Every nonzero term after a(0) is a multiple of 6. This is because the lattice is
 (6, 12, 18, 24, 30, 36, 48). That's why the sequence sounds more like a melody instead of the typical
 constant climb you would find for most sequences in OEIS. The first 4096 terms cover 14,839 points spread over 1,003 non-empty shells.
 
+![Shell 637: 36 points light up on the wavefront](docs/shell-637.png)
+
+For a full preview, click the player below to see the first shells lighting up in time with the corresponding notes:
+
+https://github.com/user-attachments/assets/e4f5b373-b3e3-49b9-bb83-9dd2e1aea82a
+
+Once enough time has passed, the shells accumulate and the disk gets filled with a tapestry-like pattern of dots.
+
 ## How it was made
 
 1. **Sound.** OEIS allows you to turn any logged sequence into a MIDI file (the "listen" link). Here every
@@ -53,9 +58,8 @@ constant climb you would find for most sequences in OEIS. The first 4096 terms c
 4. **Video.** Raw frames go straight into GStreamer (x264 + AAC), with no PNG sequence on
    disk.
 
-![Shell 637: 36 points light up on the wavefront](docs/shell-637.png)
 
-Once enough time has passed, the shells accumulate and the disk gets filled with a tapestry-like pattern of dots.
+
 
 I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick 2D graphics (i.e. `cairo`). It also helped me close the tedious gap between connecting the sound of `.wav` file to the visualization, as there was some unexpected lag and it was more complex than relying just on the `.midi` output.
 

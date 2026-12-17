@@ -63,6 +63,7 @@ class Style:
     flash_radius_px: float = 6.5
     glow_radius_px: float = 30.0
     glow_alpha: float = 0.85
+    halo_gap_px: float = 4.0
     halo_width_px: float = 1.5
 
     # Origin: a heartbeat source that pulses and emits a wave on every beat.

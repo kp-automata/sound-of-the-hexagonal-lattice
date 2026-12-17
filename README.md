@@ -7,7 +7,7 @@ planar hexagonal lattice. Term *a(n)* is the number of lattice points at squared
 *n* from the center. The video moves outward with one shell per note and lights up the points
 on each shell as its corresponding note plays.
 
-[![The first shells lighting up in time with the notes](docs/preview.gif)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
+[![The first shells lighting up in time with the notes](docs/preview.mp4)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
 
 *The first 25 seconds, with sound: [preview-shells-0-200.mp4](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)*
 

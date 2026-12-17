@@ -51,8 +51,7 @@ constant climb you would find for most sequences in OEIS. The first 4096 terms c
    (colored by their *a(n)*), a wavefront ring at radius √n, and a glowing flash on the
    current shell. The camera zooms out as the ring grows.
 4. **Video.** Raw frames go straight into GStreamer (x264 + AAC), with no PNG sequence on
-   disk. [`verify.py`](verify.py) decodes the finished mp4 and confirms the audio
-   lag is constant from start to end.
+   disk.
 
 ![Shell 637: 36 points light up on the wavefront](docs/shell-637.png)
 
@@ -87,14 +86,16 @@ To use your own sound instead, render `output/A004016.mid` through any synth at 
 `output/lattice.wav`. Then, from the repo root, run the following commands in order to generate the different components:
 
 ```sh
-uv run python -m data                     # compute the shells, check them against OEIS -> out/shells.npz
-uv run python -m audio                    # measure the beat grid in the wav -> out/timing.json
-uv run python -m encode                   # 10 s sync smoke test -> out/smoke.mp4
-
-uv run python -m render still 7 637 4095  # PNG stills at given n -> out/stills/
-uv run python -m render clip 0 200        # quick preview with audio
-uv run python -m render full              # 1920x1080 @ 48 fps -> out/A004016.mp4
-uv run python -m verify                   # check frame count and A/V sync of the full render
+# compute the shells and check against OEIS -> out/shells.npz
+uv run python -m data
+# measure the beat grid in the wav -> out/timing.json
+uv run python -m audio
+# PNG stills at given n -> out/stills/
+uv run python -m render still 7 637 4095
+# quick preview with audio
+uv run python -m render clip 0 200
+# 1920x1080 @ 48 fps -> out/A004016.mp4
+uv run python -m render full              
 ```
 
 Every look parameter (palette, glow, camera, HUD) is in [`style.py`](style.py).

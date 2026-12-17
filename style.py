@@ -57,8 +57,8 @@ class Style:
     ring_alpha: float = 0.25
     ring_pulse_alpha: float = 0.5
 
-    # Flash on the current shell's points.
-    flash_tau: float = 0.3  # seconds
+    # Flash on the current shell's points (in seconds).
+    flash_tau: float = 0.3
     flash_tail_beats: int = 10
     flash_radius_px: float = 6.5
     glow_radius_px: float = 30.0

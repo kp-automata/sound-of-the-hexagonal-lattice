@@ -1,4 +1,4 @@
-"""Every look parameter in one place. Colors are (r, g, b) in 0..1."""
+"""Every look parameter in one place."""
 from dataclasses import dataclass, field
 
 
@@ -9,8 +9,8 @@ def hex_rgb(h):
 
 # One color per a(n) value, index = data.A_VALUES.index(a(n)): cool -> hot by value.
 PALETTE = [hex_rgb(h) for h in (
-    "#46506a",  # 0   empty shell (used for the ring pulse only)
-    "#ffffff",  # 1   origin
+    "#46506a",  # 0
+    "#ffffff",  # 1
     "#3a86ff",  # 6
     "#00c2d1",  # 12
     "#43d17a",  # 18
@@ -20,10 +20,8 @@ PALETTE = [hex_rgb(h) for h in (
     "#ff3c6e",  # 48
 )]
 
-
 # History color by distance from the origin (0 -> center, 1 -> final radius 64).
 RADIUS_RAMP = [hex_rgb(h) for h in ("#2b3f8c", "#1f8fa8", "#7fd6b0", "#f2e3a0")]
-
 
 @dataclass
 class Style:
@@ -57,7 +55,7 @@ class Style:
     ring_width_px: float = 1.5
     ring_color: tuple = hex_rgb("#c0d0ff")
     ring_alpha: float = 0.25
-    ring_pulse_alpha: float = 0.5  # extra alpha at each onset, decays with flash_tau
+    ring_pulse_alpha: float = 0.5
 
     # Flash on the current shell's points.
     flash_tau: float = 0.3  # seconds
@@ -65,15 +63,14 @@ class Style:
     flash_radius_px: float = 6.5
     glow_radius_px: float = 30.0
     glow_alpha: float = 0.85
-    halo_gap_px: float = 4.0  # crisp ring around each flashing node
     halo_width_px: float = 1.5
 
     # Origin: a heartbeat source that pulses and emits a wave on every beat.
     origin_radius_px: float = 5.0
     origin_glow_px: float = 70.0
     origin_glow_alpha: float = 0.9
-    origin_tau: float = 0.1  # seconds, pulse decay
-    wave_travel: float = 0.25  # seconds for a wave to reach the current ring
+    origin_tau: float = 0.1
+    wave_travel: float = 0.25
     wave_width_px: float = 2.5
     wave_alpha: float = 0.45
 

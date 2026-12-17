@@ -1,16 +1,18 @@
 # The Sound of the Hexagonal Lattice
 
+![The full disk after 4096 shells](docs/final-tapestry.png)
+
 An audiovisual take on [OEIS A004016](https://oeis.org/A004016), the theta series of the
 planar hexagonal lattice. Term *a(n)* is the number of lattice points at squared distance
 *n* from the center. The video moves outward with one shell per note and lights up the points
 on each shell as its corresponding note plays.
 
-## Backstory 
-This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.    
-
 [![The first shells lighting up in time with the notes](docs/preview.gif)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
 
 *The first 25 seconds, with sound: [preview-shells-0-200.mp4](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)*
+
+## Backstory 
+This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.    
 
 ## The math
 
@@ -54,11 +56,9 @@ constant climb you would find for most sequences in OEIS. The first 4096 terms c
 
 ![Shell 637: 36 points light up on the wavefront](docs/shell-637.png)
 
-As the passed shells pile up, the disk fills in with the pattern below:
+Once enough time has passed, the shells accumulate and the disk gets filled with a tapestry-like pattern of dots. 
 
-![The full disk after 4096 shells](docs/final-tapestry.png)
-
-I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick graphics (i.e. `cairo`). It also helped me close the gap between connecting the sound of `.wav` file to the visualization, as the `.midi` output wasn't sufficient for my needs. 
+I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick graphics (i.e. `cairo`). It also helped me close the tedious gap between connecting the sound of `.wav` file to the visualization, as the `.midi` output wasn't sufficient for my needs. 
 
 ## Running it
 

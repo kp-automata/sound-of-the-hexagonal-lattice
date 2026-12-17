@@ -5,10 +5,8 @@ planar hexagonal lattice. Term *a(n)* is the number of lattice points at squared
 *n* from the center. The video moves outward with one shell per note and lights up the points
 on each shell as its corresponding note plays.
 
-## Disclaimer 
-This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, this project came to be inadvertently. It is not representative of what I would produce professionally. I hope to come back and re-do this project using Three.js and make it 3D. 
-
-For transparency, I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick graphics (i.e. `cairo`). It also helped me close the gap between connecting the sound of `.wav` file to the visualization, as the `.midi` output wasn't sufficient for my needs.    
+## Backstory 
+This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, this project came to be inadvertently. I hope to come back and re-do this project using Three.js and make it 3D.    
 
 [![The first shells lighting up in time with the notes](docs/preview.gif)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
 
@@ -59,6 +57,8 @@ constant climb you would find for most sequences in OEIS. The first 4096 terms c
 As the passed shells pile up, the disk fills in with the pattern below:
 
 ![The full disk after 4096 shells](docs/final-tapestry.png)
+
+I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick graphics (i.e. `cairo`). It also helped me close the gap between connecting the sound of `.wav` file to the visualization, as the `.midi` output wasn't sufficient for my needs. 
 
 ## Running it
 

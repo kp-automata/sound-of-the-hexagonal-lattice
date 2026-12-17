@@ -11,8 +11,8 @@ on each shell as its corresponding note plays.
 
 *The first 25 seconds, with sound: [preview-shells-0-200.mp4](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)*
 
-## Backstory 
-This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM), regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence? In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.    
+## Backstory
+This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM), regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence? In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.
 
 ## The math
 
@@ -56,9 +56,9 @@ constant climb you would find for most sequences in OEIS. The first 4096 terms c
 
 ![Shell 637: 36 points light up on the wavefront](docs/shell-637.png)
 
-Once enough time has passed, the shells accumulate and the disk gets filled with a tapestry-like pattern of dots. 
+Once enough time has passed, the shells accumulate and the disk gets filled with a tapestry-like pattern of dots.
 
-I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick 2D graphics (i.e. `cairo`). It also helped me close the tedious gap between connecting the sound of `.wav` file to the visualization, as there was some unexpected lag and it was more complex than relying just on the `.midi` output. 
+I used Claude Code to write parts of the documentation and to assist me with finding/using a suitable library for quick 2D graphics (i.e. `cairo`). It also helped me close the tedious gap between connecting the sound of `.wav` file to the visualization, as there was some unexpected lag and it was more complex than relying just on the `.midi` output.
 
 ## Running it
 
@@ -84,7 +84,7 @@ curl -L -o output/lattice.wav \
 
 To use your own sound instead, render `output/A004016.mid` through any synth at 120 BPM
 (one sixteenth note per term, 0.125 s) and save it as a **24-bit, 44.1 kHz wav** at
-`output/lattice.wav`. Then, from the repo root:
+`output/lattice.wav`. Then, from the repo root, run the following commands in order to generate the different components:
 
 ```sh
 uv run python -m data                     # compute the shells, check them against OEIS -> out/shells.npz
@@ -92,7 +92,7 @@ uv run python -m audio                    # measure the beat grid in the wav -> 
 uv run python -m encode                   # 10 s sync smoke test -> out/smoke.mp4
 
 uv run python -m render still 7 637 4095  # PNG stills at given n -> out/stills/
-uv run python -m render clip 0 200 --scale 0.5   # quick preview with audio
+uv run python -m render clip 0 200        # quick preview with audio
 uv run python -m render full              # 1920x1080 @ 48 fps -> out/A004016.mp4
 uv run python -m verify                   # check frame count and A/V sync of the full render
 ```

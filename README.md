@@ -6,7 +6,7 @@ planar hexagonal lattice. Term *a(n)* is the number of lattice points at squared
 on each shell as its corresponding note plays.
 
 ## Backstory 
-This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, this project came to be inadvertently. I hope to come back and re-do this project using Three.js and make it 3D.    
+This is just a fun personal project that I wanted a referable record of. It was inspired by a conversation at the combinatorics research lab this summer (LACIM) regarding the possibility to "reverse" the process. As in, can we input a midi melody and get matched with an existing OEIS sequence. In investigating that question, I ended up first attempting to visualize the "best" sounding sequence out of my sample. I hope to come back and re-do this project using Three.js and make it 3D.    
 
 [![The first shells lighting up in time with the notes](docs/preview.gif)](https://github.com/kp-automata/sound-of-the-hexagonal-lattice/releases/download/v1.0/preview-shells-0-200.mp4)
 
